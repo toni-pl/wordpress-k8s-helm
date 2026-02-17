@@ -1,0 +1,24 @@
+¡WordPress se ha desplegado correctamente!
+
+{{- if .Values.ingress.enabled }}
+
+1. Accede a WordPress en:
+   http://{{ .Values.ingress.host }}
+
+   Asegúrate de que el Ingress Controller está instalado y que
+   el host {{ .Values.ingress.host }} resuelve a la IP del controller.
+
+{{- else }}
+
+1. Ejecuta el siguiente comando para hacer port-forward:
+   kubectl port-forward svc/{{ include "wordpress-k8s.fullname" . }}-wordpress 8080:{{ .Values.wordpress.service.port }}
+
+   Después accede a: http://localhost:8080
+
+{{- end }}
+
+2. Las credenciales de la base de datos se han almacenado en el Secret:
+   {{ include "wordpress-k8s.fullname" . }}-mysql
+
+3. Para verificar el estado de los pods:
+   kubectl get pods -l "app.kubernetes.io/instance={{ .Release.Name }}"

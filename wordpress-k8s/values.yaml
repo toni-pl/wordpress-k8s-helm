@@ -1,0 +1,83 @@
+# ============================================
+# WordPress
+# ============================================
+wordpress:
+  image:
+    repository: wordpress
+    tag: "6.7-apache"
+    pullPolicy: IfNotPresent
+  replicas: 2
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+  service:
+    type: ClusterIP
+    port: 80
+  persistence:
+    enabled: true
+    storageClass: ""
+    accessMode: ReadWriteOnce
+    size: 5Gi
+  probes:
+    liveness:
+      path: /wp-login.php
+      initialDelaySeconds: 30
+      periodSeconds: 10
+    readiness:
+      path: /wp-login.php
+      initialDelaySeconds: 15
+      periodSeconds: 5
+
+# ============================================
+# MySQL
+# ============================================
+mysql:
+  image:
+    repository: mysql
+    tag: "8.0"
+    pullPolicy: IfNotPresent
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "512Mi"
+    limits:
+      cpu: "500m"
+      memory: "1Gi"
+  persistence:
+    enabled: true
+    storageClass: ""
+    accessMode: ReadWriteOnce
+    size: 10Gi
+  service:
+    port: 3306
+
+# ============================================
+# Credenciales (sobreescribir en instalación, NO commitear)
+# ============================================
+credentials:
+  mysqlRootPassword: ""
+  mysqlDatabase: wordpress
+  mysqlUser: wordpress
+  mysqlPassword: ""
+
+# ============================================
+# Autoescalado (HPA) - Solo WordPress
+# ============================================
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+# ============================================
+# Ingress
+# ============================================
+ingress:
+  enabled: true
+  className: nginx
+  host: wordpress.local
+

@@ -1,0 +1,20 @@
+# Ejemplo de valores para instalar el chart sin commitear secretos.
+# Copia este fichero a `my-values.yaml` y rellena los campos marcados.
+#
+# Importante:
+# - Este fichero NO contiene contraseñas reales.
+# - No subas `my-values.yaml` al repositorio (está ignorado por `.gitignore`).
+
+credentials:
+  # RELLENAR: contraseña del usuario root de MySQL
+  mysqlRootPassword: "<RELLENAR>"
+
+  # (Opcional) Nombre de la base de datos
+  # mysqlDatabase: "wordpress"
+
+  # (Opcional) Usuario de aplicación
+  # mysqlUser: "wordpress"
+
+  # RELLENAR: contraseña del usuario de aplicación (mysqlUser)
+  mysqlPassword: "<RELLENAR>"
+
